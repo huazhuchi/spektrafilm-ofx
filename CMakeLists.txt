@@ -469,6 +469,11 @@ function(configure_spektra_target target artifact_name display_name plugin_id fl
     SPEKTRAFILM_PLUGIN_FLAVOR=${flavor}
   )
 
+  if(MSVC)
+    # 参数标签 / 提示为 UTF-8 中文，源码与执行字符集均按 UTF-8 编译。
+    target_compile_options(${target} PRIVATE /utf-8)
+  endif()
+
   if(SPEKTRAFILM_USE_VULKAN)
     apply_spektra_release_lto(${target})
     if(WIN32)
